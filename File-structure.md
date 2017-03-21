@@ -53,14 +53,14 @@ $CEF_ROOT/[Debug|Release]/
 
 ### Components
 
-| Name       | Contents/Switch                                            | Linux                   | Windows             | Devel                   |
-|------------|------------------------------------------------------------|-------------------------|---------------------|-------------------------|
-| Launcher   | `kiosk` binary                                             | `bin`                   | `.`                 | `$BIN/kiosk`            |
-| Runtime    | `runtime` binary,<br/>`--use-rt`                               | `share/kiosk`           | `runtime`           | `$BIN/runtime`          |
-| CEF data   | CEF's data files,<br/>`--resources-dir-path`                   | `share/kiosk/resources` | `runtime\resources` | `$CEF`                  |
-| CEF bin    | CEF library and dependencies,<br/>`--use-cef`                  | `lib[/kiosk]`           | `runtime`           | `$CEF`                  |
-| PPAPIs     | Plugin modules,<br/>`--plugins`                                | `lib/kiosk/plugins`     | `plugins`           | `$BIN/plugins/hue` etc. |
-| HTML5 apps | Directories used by `kiosk://` scheme,<br/>`--kiosk` / `--app` | `share/kiosk/apps`      | `apps`              | `$SRC/kiosk-apps`       |
+| Name       | Contents/Switch                                                | Linux/Windows/Devel directories                               |
+|------------|----------------------------------------------------------------|---------------------------------------------------------------|
+| Launcher   | `kiosk` binary                                                 | `bin`<br/>`.`<br/>`$BIN/kiosk`                                |
+| Runtime    | `runtime` binary,<br/>`--use-rt`                               | `share/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                |
+| CEF data   | CEF's data files,<br/>`--resources-dir-path`                   | `share/kiosk/resources`<br/>`runtime\resources`<br/>`$CEF`    |
+| CEF bin    | CEF library and dependencies,<br/>`--use-cef`                  | `lib[/kiosk]`<br/>`runtime`<br/>`$CEF`                        |
+| PPAPIs     | Plugin modules,<br/>`--plugins`                                | `lib/kiosk/plugins`<br/>`plugins`<br/>`$BIN/plugins/hue` etc. |
+| HTML5 apps | Directories used by `kiosk://` scheme,<br/>`--kiosk` / `--app` | `share/kiosk/apps`<br/>`apps`<br/>`$SRC/kiosk-apps`           |
 
 ### Selecting component locations
 
