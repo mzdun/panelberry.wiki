@@ -13,7 +13,7 @@
    |- runtime
    |- resources/
    |  `- icudtl.dat, cef.pak, ...
-   |- apps/default/
+   `- apps/default/
       |- index.html
       `- ...</pre>
 </td><td>
