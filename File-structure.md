@@ -57,8 +57,8 @@ $CEF_ROOT/[Debug|Release]/
 |------------|----------------------------------------------------------------|---------------------------------------------------------------|
 | Launcher   | `kiosk` binary                                                 | `bin`<br/>`.`<br/>`$BIN/kiosk`                                |
 | Runtime    | `runtime` binary,<br/>`--use-rt`                               | `share/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                |
-| CEF data   | CEF's data files,<br/>`--resources-dir-path`                   | `share/kiosk/resources`<br/>`runtime\resources`<br/>`$CEF`    |
-| CEF bin    | CEF library and dependencies,<br/>`--use-cef`                  | `lib[/kiosk]`<br/>`runtime`<br/>`$CEF`                        |
+| CEF data   | CEF's data files,<br/>`--resources-dir-path`                   | `share/kiosk/resources`<br/>`runtime\resources`<br/>`$CEF_ROOT/[Debug|Release]/`    |
+| CEF bin    | CEF library and dependencies,<br/>`--use-cef`                  | `lib[/kiosk]`<br/>`runtime`<br/>`$CEF_ROOT/[Debug|Release]/`                        |
 | PPAPIs     | Plugin modules,<br/>`--plugins`                                | `lib/kiosk/plugins`<br/>`plugins`<br/>`$BIN/plugins/hue` etc. |
 | HTML5 apps | Directories used by `kiosk://` scheme,<br/>`--kiosk` / `--app` | `share/kiosk/apps`<br/>`apps`<br/>`$SRC/kiosk-apps`           |
 
