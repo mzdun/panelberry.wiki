@@ -2,7 +2,7 @@
 <tr><td>
 <pre>/usr/[local/]
 |- bin/
-|  |- kiosk
+|  `- kiosk
 |- lib/[kiosk/]
 |  |- libcef.so
 |  `- libEGL.so, libGLESv2.so, ...
@@ -32,13 +32,12 @@
    |- pphue.dll
    `- ...</pre>
 </td><td>
-<pre>$PROJECT_BINARY_DIR/
-|- kiosk/
-| `- kiosk[.exe]
+<pre>$PROJECT_BINARY_DIR/kiosk/
+|- kiosk[.exe]
 |- runtime/
 |  `- runtime[.exe]
 `- plugins/pphue/
-   `- pphue
+   `- [lib]pphue[.so|.dll]
 $PROJECT_SOURCE_DIR/
 `- kiosk-apps/default/
    |- index.html
@@ -49,7 +48,11 @@ $CEF_ROOT/[Debug|Release]/
 `- icudtl.dat, cef.pak, ...</pre>
 </td></tr></table>
 
-**Notes:** Linux will use `/usr/local` for `make install`, `/usr` for DEB packages. The `/usr/lib/kiosk` will be used, if the libcef will be built from patched sources and not vanilla cef setup.
+#### Notes:
+
+Linux will use `/usr/local` for `make install`, or `/usr` for DEB packages. The `/usr/lib/kiosk` will be used, if the libcef will be built from patched sources and not vanilla cef setup.
+
+CMake will use config name as output directory. To supress [see](http://stackoverflow.com/questions/543203/cmake-runtime-output-directory-on-windows).
 
 ### Components
 
