@@ -3,16 +3,19 @@
 <pre>/usr/[local/]
 |- bin/
 |  `- kiosk
-|- lib/[kiosk/]
+|- lib/kiosk/
 |  |- libcef.so
-|  `- libEGL.so, libGLESv2.so, ...
+|  |- libEGL.so, libGLESv2.so, ...
+|  |- icudtl.dat
+|  `- natives_blob.bin, snapshot_blob.bin
 |- lib/kiosk/plugins
 |  |- libpphue.so
 |  `- ...
 `- share/kiosk/
    |- runtime
    |- resources/
-   |  `- icudtl.dat, cef.pak, ...
+   |  |- locales/
+   |  `- cef.pak, devtools_resources.pak ...
    `- apps/default/
       |- index.html
       `- ...</pre>
@@ -21,10 +24,13 @@
 |- kiosk.exe
 |- runtime\
 |  |- runtime.exe
-|  |- cef.dll
+|  |- libcef.dll
 |  |- libEGL.dll, libGLESv2.dll, ...
+|  |- icudtl.dat
+|  |- natives_blob.bin, snapshot_blob.bin
 |  `- resources/
-|     `- icudtl.dat, cef.pak, ...
+|     |- locales/
+|     `- cef.pak, devtools_resources.pak ...
 |- apps/default/
 |  |- index.html
 |  `- ...
@@ -35,17 +41,20 @@
 <pre>$PROJECT_BINARY_DIR/kiosk/
 |- kiosk[.exe]
 |- runtime/
-|  `- runtime[.exe]
+|  |- runtime[.exe]
+|  |- libcef.dll
+|  |- libEGL.dll, libGLESv2.dll, ...
+|  |- icudtl.dat
+|  `- natives_blob.bin, snapshot_blob.bin
 `- plugins/pphue/
    `- [lib]pphue[.so|.dll]
 $PROJECT_SOURCE_DIR/
 `- kiosk-apps/default/
    |- index.html
    `- ...
-$CEF_ROOT/[Debug|Release]/
-|- cef
-|- EGL, GLESv2, ...
-`- icudtl.dat, cef.pak, ...</pre>
+$CEF_ROOT/Resources/
+|- locales/
+`- cef.pak, devtools_resources.pak ...</pre>
 </td></tr></table>
 
 #### Notes:
@@ -56,14 +65,16 @@ CMake will use config name as output directory. To supress [see](http://stackove
 
 ### Components
 
-| Name       | Contents/Switch                                                | Linux/Windows/Devel directories                               |
-|------------|----------------------------------------------------------------|---------------------------------------------------------------|
-| Launcher   | `kiosk` binary                                                 | `bin`<br/>`.`<br/>`$BIN/kiosk`                                |
-| Runtime    | `runtime` binary,<br/>`--use-rt`                               | `share/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                |
-| CEF data   | CEF's data files,<br/>`--resources-dir-path`                   | `share/kiosk/resources`<br/>`runtime\resources`<br/>`$CEF_ROOT/[Debug|Release]/`    |
-| CEF bin    | CEF library and dependencies,<br/>`--use-cef`                  | `lib[/kiosk]`<br/>`runtime`<br/>`$CEF_ROOT/[Debug|Release]/`                        |
-| PPAPIs     | Plugin modules,<br/>`--plugins`                                | `lib/kiosk/plugins`<br/>`plugins`<br/>`$BIN/plugins/hue` etc. |
-| HTML5 apps | Directories used by `kiosk://` scheme,<br/>`--kiosk` / `--app` | `share/kiosk/apps`<br/>`apps`<br/>`$SRC/kiosk-apps`           |
+| Name          | Contents/Switch                                                     | Linux/Windows/Devel directories                                           |
+|---------------|---------------------------------------------------------------------|---------------------------------------------------------------------------|
+| Launcher      | `kiosk` binary                                                      | `bin`<br/>`.`<br/>`$BIN/kiosk`                                            |
+| Runtime       | `runtime` binary,<br/>`--use-rt`                                    | `share/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                            |
+| PPAPIs        | Plugin modules,<br/>`--plugins`                                     | `lib/kiosk/plugins`<br/>`plugins`<br/>`$BIN/plugins/hue` etc.             |
+| HTML5 apps    | Directories used by `kiosk://` scheme,<br/>`--kiosk` / `--app`      | `share/kiosk/apps`<br/>`apps`<br/>`$SRC/kiosk-apps`                       |
+| CEF/resources | CEF's data files,<br/>`--resources-dir-path` + `--locales-dir-path` | `share/kiosk/resources`<br/>`runtime\resources`<br/>`$CEF_ROOT/Resource/` |
+| CEF/modules   | CEF library and dependencies,<br/>`--use-cef`                       | `lib/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                              |
+| CEF/ICU data  | Location of ICU data file. With libcef on Linux, with runtime on Win| `lib/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                              |
+| CEF/V8 blobs  | Location of JS blobs. With libcef on Linux, with runtime on Win     | `lib/kiosk`<br/>`runtime`<br/>`$BIN/runtime`                              |
 
 ### Selecting component locations
 
@@ -78,17 +89,19 @@ CMake will use config name as output directory. To supress [see](http://stackove
 
 **`--plugins`** - directory for PPAPI plugins; will enumerate the directory and - to support CMake layout - it's direct subdirectories. For each module, CMake-defined prefix and suffix will be stripped (plus a "pp" prefix, if still present) and each plugin will be registered with remaining $name as `application/x.plugin-$name` mime type, i.e. both `libpphue.so` and `pphue.dll` will be registered as `application/x.plugin-hue`.
 
-**`--resources-dir-path`** - CEF's [own switch](https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage#markdown-header-cefsettings).
+**`--resources-dir-path`** / **`--locales-dir-path`** - CEF's [own switches](https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage#markdown-header-cefsettings).
 
 ### What when
 
 Launcher needs to:
+
 1. locate cef library (from switch, or CMake),
 2. add it's directory to `PATH` (on Windows), or `LD_LIBRARY_PATH` (otherwise)
 3. locate runtime binary (from switch, or CMake),
 4. call runtime with the same set or arguments, as launcher was originally called.
 
 Runtime needs to:
+
 1. Start a CEF browser.
 2. During OnBeforeCommandLineProcessing
    * create **resources-dir-path** from compiled defaults, if the switch is missing
